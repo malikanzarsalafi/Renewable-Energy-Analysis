@@ -1,0 +1,374 @@
+[
+  {
+    "project": "Osterweddingen hydrogen plant",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Wind farm Sonnenberg Repowering",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Hyphen: Project for green hydrogen in Namibia",
+    "field": "project_status",
+    "note": "Not verified"
+  },
+  {
+    "project": "Wind farm Dunowo, Poland",
+    "field": "capacity",
+    "listing_mw": 186,
+    "detail_mw": 218.4,
+    "note": "Conflicting source values"
+  },
+  {
+    "project": "Verbundkraftwerk Pasewalk",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Electrolysis Plant Prenzlau Nord",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Heidekrautbahn",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Bertikow battery storage system",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "CHEMIN DE TULERAS",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "SAINT-ANDRÉ-FARIVILLERS",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "CAMPREMY-BONVILLERS",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "CHEMIN-BLANC",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "DEMI-LIEUE",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "ROINVILLE",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "ORESMAUX",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "FRESNOY-AU-VAL",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "BOUGAINVILLE",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "CAIX",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "LIANCOURT",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "REMIGNY-LY-FONTAINE",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "LA BRIE CHAMPENOISE",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "ANGUILCOURT",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "SISSY-MÉZIERES",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "SOUTH TERNOIS",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "EAST TERNOIS",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "CROISETTE I",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "CROISETTE II",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "LA VILLE-AUX-BOIS-LÈS-DIZY",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "TERNOIS NORTH",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Pliboux",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Pliboux",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "La Lys",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "La Lys",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Dyé",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Dyé",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Croix Guingal",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Croix Guingal",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Château Garnier",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Château Garnier",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Chaourse",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Chaourse",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Vallée de Moÿ",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Vallée de Moÿ",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Villebois",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Villebois",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Terre-Plaine",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Terre-Plaine",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Moulin Wable",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Moulin Wable",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Moulin Wable",
+    "field": "project_status",
+    "note": "Not verified"
+  },
+  {
+    "project": "Marville",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Marville",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Luce 2",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Luce 2",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Luce 1",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Luce 1",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Luce 1",
+    "field": "project_status",
+    "note": "Not verified"
+  },
+  {
+    "project": "Lacaune",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Lacaune",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Lacaune",
+    "field": "project_status",
+    "note": "Not verified"
+  },
+  {
+    "project": "La Motte",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "La Motte",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "La Motte",
+    "field": "project_status",
+    "note": "Not verified"
+  },
+  {
+    "project": "Fricamps",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Fricamps",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Aube PV",
+    "field": "energy_type",
+    "note": "Inferred from project name"
+  },
+  {
+    "project": "Aube PV",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Aube PV",
+    "field": "project_status",
+    "note": "Not verified"
+  },
+  {
+    "project": "Bagatelle",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Bagatelle",
+    "field": "energy_type",
+    "note": "Not verified"
+  },
+  {
+    "project": "Bagatelle",
+    "field": "project_status",
+    "note": "Not verified"
+  },
+  {
+    "project": "PV-Feld Nechlin",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Brüssower See PV array",
+    "field": "company",
+    "note": "Not verified"
+  },
+  {
+    "project": "Verbundkraftwerk Anklam",
+    "field": "company",
+    "note": "Not verified"
+  }
+]

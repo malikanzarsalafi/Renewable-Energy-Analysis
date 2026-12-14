@@ -1,20 +1,22 @@
+# Python environments
 .venv/
 venv/
 __pycache__/
 *.pyc
 
+# Credentials
 .env
 .env.*
 *.pem
 *.key
 
+# Temporary and backup files
 *.save
 *.tmp
 *.bak
 *.log
 
-**/output/**
-!**/output/.gitkeep
-
+# Downloaded media
 **/media/**
-!**/media/.gitkeep
+!**/media/**/
+!**/media/**/.gitkeep

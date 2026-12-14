@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-cd "$HOME/web-crawler"
+cd "$HOME/Data-Engineering-Project/anzar"
 
 CONTAINER="hadoop-master"
 HDFS_BASE="/project/raw/anzar/records"

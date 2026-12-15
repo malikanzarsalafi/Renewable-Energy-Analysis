@@ -29,3 +29,9 @@ __pycache__/
 # ENERTRAG final deliverables
 !/anzar/output/enertrag_dataset.jsonl
 !/anzar/output/enertrag_final_quality.json
+
+# Include ENERTRAG images
+!/anzar/media/images/enertrag/**
+
+# Include ENERTRAG images
+!/anzar/media/images/enertrag/**

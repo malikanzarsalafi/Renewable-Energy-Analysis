@@ -1,0 +1,54 @@
+{
+    "total_records": 326,
+    "sources": {
+        "ENERTRAG": 69,
+        "Nadara": 257
+    },
+    "total_countries": 14,
+    "countries": {
+        "Germany": 27,
+        "Namibia": 1,
+        "Poland": 1,
+        "France": 93,
+        "Uruguay": 1,
+        "United Kingdom": 56,
+        "Portugal": 40,
+        "Sweden": 2,
+        "United States": 17,
+        "Italy": 53,
+        "Spain": 27,
+        "Belgium": 4,
+        "Norway": 2,
+        "Finland": 2
+    },
+    "energy_types": {
+        "Hydrogen": 10,
+        "Solar": 62,
+        "Wind": 249,
+        "Battery Storage": 1,
+        "Waste to energy": 1,
+        "Solar + Storage": 1,
+        "Solar + Biomass": 1,
+        "Storage": 1
+    },
+    "project_statuses": {
+        "Under Construction": 5,
+        "Operational": 247,
+        "Planned": 72,
+        "Unknown": 2
+    },
+    "missing_values": {
+        "project_name": 0,
+        "country": 0,
+        "company": 279,
+        "energy_type": 0,
+        "project_status": 2,
+        "images": 251
+    },
+    "missing_original_capacity": 1,
+    "missing_normalized_mw": 7,
+    "total_image_references": 81,
+    "unique_media_files": 61,
+    "potential_duplicate_groups": 0,
+    "potential_duplicates": []
+}

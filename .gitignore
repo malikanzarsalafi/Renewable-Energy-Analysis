@@ -20,3 +20,12 @@ __pycache__/
 **/media/**
 !**/media/**/
 !**/media/**/.gitkeep
+
+# ENERTRAG intermediate datasets
+/anzar/output/enertrag_*.jsonl
+/anzar/output/enertrag_*.json
+/anzar/output/enertrag_urls.txt
+
+# ENERTRAG final deliverables
+!/anzar/output/enertrag_dataset.jsonl
+!/anzar/output/enertrag_final_quality.json

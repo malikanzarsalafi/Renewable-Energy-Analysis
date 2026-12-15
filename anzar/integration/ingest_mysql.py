@@ -1,3 +1,7 @@
+
+import os
+DATABASE_NAME = os.getenv("RENEWABLE_DB", "renewable_energy_db")
+
 import json
 import subprocess
 import getpass
@@ -47,7 +51,7 @@ connection = mysql.connector.connect(
     port=3306,
     user="root",
     password=getpass.getpass("MySQL password: "),
-    database="renewable_energy_db",
+    database=DATABASE_NAME,
     charset="utf8mb4",
     autocommit=False
 )
@@ -225,7 +229,7 @@ try:
     print("Data sources processed:", len(source_ids))
     print("Energy projects inserted:", project_count)
     print("Media references inserted:", media_count)
-    print("Database: renewable_energy_db")
+    print(f"Database: {DATABASE_NAME}")
 
 except Exception as error:
 

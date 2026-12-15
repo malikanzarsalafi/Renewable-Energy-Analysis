@@ -2,7 +2,7 @@
 
 set -euo pipefail
 
-cd "$HOME/Data-Engineering-Project/anzar"
+cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/.."
 
 CONTAINER="hadoop-master"
 HDFS_BASE="/project/anzar"

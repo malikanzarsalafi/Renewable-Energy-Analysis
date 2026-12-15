@@ -35,3 +35,10 @@ __pycache__/
 
 # Include ENERTRAG images
 !/anzar/media/images/enertrag/**
+
+# Nadara intermediate datasets
+/anzar/output/nadara_*.jsonl
+/anzar/output/nadara_*.json
+!/anzar/output/nadara_dataset.jsonl
+!/anzar/output/nadara_final_quality.json
+!/anzar/media/images/nadara/**

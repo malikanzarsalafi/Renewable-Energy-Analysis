@@ -1,3 +1,4 @@
+
 # Data Engineering Project
 
 ## Renewable Energy and Electricity Analysis
@@ -13,6 +14,65 @@ and PostgreSQL.
 - Lucia — Electricity prices and markets
 - Hitesh — Electricity consumption and demand
 
+## Team members, scraped columns and database tables
+
+### Anzar — Role A
+
+**Scraped columns:**
+- project_name
+- country
+- company
+- capacity
+- energy_type
+- project_status
+- images
+
+**Assigned database tables:**
+- `energy_projects`
+- `countries`
+
+### Utkarsh — Role B
+
+**Scraped columns:**
+- country
+- date
+- electricity_price
+- currency
+- market_information
+
+**Assigned database tables:**
+- `electricity_prices`
+- `data_sources`
+
+### Lucia — Role C
+
+**Scraped columns:**
+- country
+- year
+- energy_type
+- installed_capacity
+- electricity_generation
+- renewable_percentage
+
+**Assigned database tables:**
+- `energy_generation`
+- `energy_types`
+
+### Hitesh — Role D
+
+**Scraped columns:**
+- country
+- date
+- electricity_consumption
+- demand
+- imports
+- exports
+
+**Assigned database tables:**
+- `electricity_consumption`
+- `media`
+
+All eight tables will belong to one shared PostgreSQL database named `renewable_energy_db`.
 ## Project Workflow
 
 1. Web crawling

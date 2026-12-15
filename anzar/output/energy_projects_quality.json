@@ -1,5 +1,6 @@
 {
     "total_records": 326,
+    "total_fields": 8,
     "sources": {
         "ENERTRAG": 69,
         "Nadara": 257
@@ -40,13 +41,71 @@
     "missing_values": {
         "project_name": 0,
         "country": 0,
-        "company": 279,
+        "capacity_mw": 0,
         "energy_type": 0,
         "project_status": 2,
-        "images": 251
+        "images": 251,
+        "source_name": 0,
+        "source_url": 0
     },
-    "missing_original_capacity": 1,
-    "missing_normalized_mw": 7,
+    "overall_completeness": 90.3,
+    "capacity_unit": "MW",
+    "valid_capacity_records": 326,
+    "missing_capacity_records": 0,
+    "non_imputed_capacity_records": 319,
+    "imputed_capacity_records": 7,
+    "imputed_capacity_values": [
+        {
+            "project_name": "Wind farm Dunowo, Poland",
+            "source_name": "ENERTRAG",
+            "source_url": "https://enertrag.com/projects-show-cases/featured-projects/wind-energy-projects/wind-farm-dunowo-poland",
+            "capacity_mw": 186.0,
+            "verified": false
+        },
+        {
+            "project_name": "Brandenburg eSAF",
+            "source_name": "ENERTRAG",
+            "source_url": "https://enertrag.com/projects-show-cases/featured-projects/hydrogen-projects/brandenburg-esaf",
+            "capacity_mw": 100.0,
+            "verified": false
+        },
+        {
+            "project_name": "PV-Feld Nechlin",
+            "source_name": "ENERTRAG",
+            "source_url": "https://enertrag.com/projects-show-cases/featured-projects/photovoltaic-projects/pv-feld-nechlin",
+            "capacity_mw": 0.876,
+            "verified": false
+        },
+        {
+            "project_name": "Brüssower See PV array",
+            "source_name": "ENERTRAG",
+            "source_url": "https://enertrag.com/projects-show-cases/featured-projects/photovoltaic-projects/bruessower-see-solar-farm",
+            "capacity_mw": 44.5,
+            "verified": false
+        },
+        {
+            "project_name": "Middleton",
+            "source_name": "Nadara",
+            "source_url": "https://nadara.com/projects/p8",
+            "capacity_mw": 6.0,
+            "verified": false
+        },
+        {
+            "project_name": "Quélouarn",
+            "source_name": "Nadara",
+            "source_url": "https://nadara.com/projects/p10",
+            "capacity_mw": 12.0,
+            "verified": false
+        },
+        {
+            "project_name": "Rende",
+            "source_name": "Nadara",
+            "source_url": "https://nadara.com/projects/p10",
+            "capacity_mw": 17.0,
+            "verified": false
+        }
+    ],
+    "capacity_note": "Imputed capacities are unverified and must be disclosed when used in analysis.",
     "total_image_references": 81,
     "unique_media_files": 61,
     "potential_duplicate_groups": 0,

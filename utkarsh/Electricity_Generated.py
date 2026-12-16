@@ -88,22 +88,22 @@ WSL_DOWNLOADS = Path(
 if IS_COLAB:
 
     # Google Colab cannot directly access your Windows C drive
-    OUTPUT_DIR = Path("/content/output")
+    OUTPUT_DIR = Path(__file__).resolve().parent / "Outputs"
 
 elif os.name == "nt":
 
     # Python running directly on Windows
-    OUTPUT_DIR = WINDOWS_DOWNLOADS
+    OUTPUT_DIR = Path(__file__).resolve().parent / "Outputs"
 
 elif WSL_DOWNLOADS.parent.exists():
 
     # Ubuntu running through WSL
-    OUTPUT_DIR = WSL_DOWNLOADS
+    OUTPUT_DIR = Path(__file__).resolve().parent / "Outputs"
 
 else:
 
     # Regular Ubuntu or another Linux environment
-    OUTPUT_DIR = Path.cwd() / "EU27_Electricity_Output"
+    OUTPUT_DIR = Path(__file__).resolve().parent / "Outputs"
 
 
 # Automatically create output folder

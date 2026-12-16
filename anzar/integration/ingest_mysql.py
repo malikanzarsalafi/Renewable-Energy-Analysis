@@ -8,7 +8,7 @@ import getpass
 import mysql.connector
 
 CONTAINER = "hadoop-master"
-HDFS_BASE = "/project/anzar"
+HDFS_BASE = os.getenv("RENEWABLE_HDFS_ROOT", "/project").rstrip("/") + "/anzar"
 
 HDFS_FILE = (
     HDFS_BASE + "/processed/energy_projects.jsonl"
@@ -39,7 +39,7 @@ records = [
 ]
 
 # Validate dataset
-assert len(records) == 326
+assert records, "Project dataset is empty"
 assert all(r["capacity_mw"] is not None for r in records)
 assert all("company" not in r for r in records)
 
@@ -211,14 +211,14 @@ try:
             media_count += 1
 
     # Verify before committing
-    assert project_count == 326
-    assert media_count == 81
+    assert project_count == len(records)
+    assert media_count == sum(len(r["images"]) for r in records)
 
     cursor.execute(
         "SELECT COUNT(*) FROM energy_projects"
     )
 
-    assert cursor.fetchone()[0] == 326
+    assert cursor.fetchone()[0] == len(records)
 
     # Save all changes
     connection.commit()

@@ -71,9 +71,9 @@ except ImportError:
     IN_COLAB = False
 
 if IN_COLAB:
-    OUTPUT_DIR = Path("/content")
+    OUTPUT_DIR = Path(__file__).resolve().parent / "Outputs"
 else:
-    OUTPUT_DIR = Path.cwd()
+    OUTPUT_DIR = Path(__file__).resolve().parent / "Outputs"
 
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 

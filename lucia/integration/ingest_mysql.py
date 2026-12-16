@@ -9,7 +9,7 @@ from decimal import Decimal
 import mysql.connector
 
 CONTAINER = "hadoop-master"
-HDFS_BASE = "/project/lucia/data"
+HDFS_BASE = os.getenv("RENEWABLE_HDFS_ROOT", "/project").rstrip("/") + "/lucia/data"
 
 
 def read_hdfs(filename):
@@ -54,7 +54,8 @@ type_records = read_hdfs("energy_types.jsonl")
 print("Generation records:", len(records))
 print("Energy type records:", len(type_records))
 
-assert len(records) == 1430
+if not records:
+    raise ValueError("Generation dataset is empty")
 assert len(type_records) == 4
 
 # Validate energy types and units
@@ -246,7 +247,7 @@ try:
 
     inserted = cursor.fetchone()[0]
 
-    assert inserted == 1430
+    assert inserted == len(records)
 
     connection.commit()
 

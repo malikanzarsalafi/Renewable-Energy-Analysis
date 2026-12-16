@@ -119,22 +119,36 @@ class EnergyScraper:
         generation = self.monthly_values(soup, energy_type)
         capacity = self.annual_capacity(soup)
 
-        if not generation:
-            print(f"\tNo monthly table found: {country} {energy_type}")
-
         records = []
-        for (year, month), value in sorted(generation.items()):
-            total = totals.get((year, month))
+        years = sorted({year for year, month in generation})
+
+        for year in years:
+            months = [(year, month) for month in range(1, 13)]
+
+            # Only aggregate complete calendar years
+            if not all(key in generation for key in months):
+                print(f"Skipping incomplete year: {country} {energy_type} {year}")
+                continue
+
+            annual_generation = sum(generation[key] for key in months)
+
+            annual_total = None
+
+            if all(key in totals for key in months):
+                annual_total = sum(totals[key] for key in months)
+
             records.append({
                 "country": country.replace("-", " ").title(),
                 "year": year,
-                "month": month,
                 "energy_type": energy_type,
-                "installed_capacity_gw": capacity.get(year),  # annual value
-                "generation_twh": value,
-                "share_pct": round(100 * value / total, 2) if total else None,
-                "source": "worldpowermonitor",
+                "installed_capacity_gw": capacity.get(year),
+                "generation_twh": round(annual_generation, 6),
+                "share_pct": round(
+                    100 * annual_generation / annual_total, 2
+                ) if annual_total and annual_total > 0 else None,
+                "source": "worldpowermonitor"
             })
+
         return records
 
     # ---------- 3. Save data ----------

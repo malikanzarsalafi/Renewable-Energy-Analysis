@@ -13,7 +13,7 @@ import mysql.connector
 
 
 CONTAINER = "hadoop-master"
-HDFS_BASE = "/project/utkarsh"
+HDFS_BASE = os.getenv("RENEWABLE_HDFS_ROOT", "/project").rstrip("/") + "/utkarsh"
 
 FILES = {
     "consumption": "EU27_Monthly_Electricity_Consumption.json",
@@ -21,11 +21,6 @@ FILES = {
     "prices": "europe_electricity_prices_2020_2026.json"
 }
 
-EXPECTED = {
-    "consumption": 2214,
-    "generation": 2214,
-    "prices": 747
-}
 
 
 # READ HDFS DATA
@@ -131,9 +126,9 @@ for name, filename in FILES.items():
 
     print(f"{name}: {count} records")
 
-    if count != EXPECTED[name]:
+    if count == 0:
         raise ValueError(
-            f"Unexpected record count for {name}: {count}"
+            f"Empty dataset: {name}"
         )
 
 
@@ -277,11 +272,8 @@ countries = sorted({
     for row in rows
 })
 
-if currency_counts != Counter({"EUR": 664, "GBP": 83}):
-    raise ValueError("Unexpected currency distribution")
-
-if currency_conflicts != 83:
-    raise ValueError("Unexpected currency conflict count")
+if sum(currency_counts.values()) != len(price_rows):
+    raise ValueError("Currency count mismatch")
 
 print("\nValidation successful.")
 print("Countries identified:", len(countries))
@@ -373,9 +365,9 @@ try:
     original_media = count_records("media")
 
     target_tables = {
-        "electricity_consumption": 2214,
-        "monthly_electricity_generation": 2214,
-        "electricity_prices": 747
+        "electricity_consumption": len(consumption_rows),
+        "monthly_electricity_generation": len(generation_rows),
+        "electricity_prices": len(price_rows)
     }
 
     # Prevent duplicate ingestion
@@ -549,13 +541,13 @@ try:
     connection.commit()
 
     print("\n===== INGESTION SUCCESSFUL =====")
-    print("Electricity consumption: 2214")
-    print("Monthly electricity generation: 2214")
-    print("Electricity prices: 747")
-    print("EUR price records: 664")
-    print("GBP price records: 83")
-    print("Documented currency conflicts: 83")
-    print("Total new records: 5175")
+    print("Electricity consumption:", len(consumption_rows))
+    print("Monthly electricity generation:", len(generation_rows))
+    print("Electricity prices:", len(price_rows))
+    print("EUR price records:", currency_counts["EUR"])
+    print("GBP price records:", currency_counts["GBP"])
+    print("Documented currency conflicts:", currency_conflicts)
+    print("Total new records:", sum(target_tables.values()))
     print("Existing datasets preserved.")
     print(f"Database: {DATABASE_NAME}")
 

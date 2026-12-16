@@ -19,7 +19,6 @@ import time
 
 from bs4 import BeautifulSoup
 from pathlib import Path
-from google.colab import files
 
 # ============================================================
 # 2. CONFIGURATION
@@ -33,7 +32,7 @@ START_YEAR = 2020
 END_YEAR = 2026
 
 # Google Colab output folder
-DOWNLOAD_FOLDER = Path("/content/downloads")
+DOWNLOAD_FOLDER = Path(__file__).resolve().parent / "Outputs"
 
 DOWNLOAD_FOLDER.mkdir(parents=True, exist_ok=True)
 
@@ -403,29 +402,4 @@ for file_path in [JSON_FILE, CSV_FILE]:
         print("Location:", file_path)
 
 # ============================================================
-# 17. AUTOMATICALLY DOWNLOAD FILES TO YOUR COMPUTER
-# ============================================================
-
-print("\n" + "=" * 60)
-
-print("STARTING FILE DOWNLOAD")
-
-print("=" * 60)
-
-if JSON_FILE.exists():
-
-    print("\nDownloading JSON file...")
-
-    files.download(str(JSON_FILE))
-
-    time.sleep(2)
-
-if CSV_FILE.exists():
-
-    print("\nDownloading CSV file...")
-
-    files.download(str(CSV_FILE))
-
-print("\nBoth file download requests have been submitted!")
-
-print("=" * 60)
+# Files saved locally in Outputs/

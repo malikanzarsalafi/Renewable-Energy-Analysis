@@ -17,6 +17,10 @@ PIPELINE = {
         ("anzar", "integration/enertrag_enrich.py"),
         ("anzar", "crawlers/enertrag_details.py"),
         ("anzar", "crawlers/nadara_crawler.py"),
+        ("lucia", "electricity_generation.py"),
+        ("utkarsh", "Electricity_Generated.py"),
+        ("utkarsh", "Electricity_consumed.py"),
+        ("utkarsh", "Electricity_prices.py"),
     ],
 
     "clean": [
@@ -41,6 +45,7 @@ PIPELINE = {
 
     "upload": [
         ("anzar", "integration/upload_projects.sh"),
+        (".", "upload_team.py"),
     ],
 
     "init": [
@@ -189,6 +194,20 @@ def main():
 
     environment = os.environ.copy()
 
+
+    hdfs_root = environment.get(
+        "RENEWABLE_HDFS_ROOT", "/project"
+    ).rstrip("/")
+
+    if (
+        hdfs_root != "/project"
+        and not hdfs_root.startswith("/project/")
+    ) or ".." in hdfs_root.split("/"):
+        parser.error("Invalid HDFS root")
+
+    environment["RENEWABLE_HDFS_ROOT"] = hdfs_root
+    environment["HDFS_BASE"] = hdfs_root + "/anzar"
+
     environment["UPLOAD_MEDIA"] = "yes"
     environment["RENEWABLE_DB"] = args.database
 
@@ -206,7 +225,7 @@ def main():
     print("Stages:", ", ".join(stages))
 
     print(
-        "Extraction: Anzar; team ingestion: "
+        "Team extraction and ingestion: "
         "Anzar, Lucia and Utkarsh"
     )
 

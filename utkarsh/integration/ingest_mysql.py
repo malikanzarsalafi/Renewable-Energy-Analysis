@@ -12,7 +12,7 @@ from collections import Counter
 import mysql.connector
 
 
-CONTAINER = "hadoop-master"
+CONTAINER = os.getenv("HADOOP_CONTAINER", "hadoop-master")
 HDFS_BASE = os.getenv("RENEWABLE_HDFS_ROOT", "/project").rstrip("/") + "/utkarsh"
 
 FILES = {
@@ -297,10 +297,10 @@ for name, rows in [
 # CONNECT TO MYSQL
 
 connection = mysql.connector.connect(
-    host="127.0.0.1",
-    port=3306,
-    user="root",
-    password=getpass.getpass("MySQL password: "),
+    host=os.getenv("MYSQL_HOST", "127.0.0.1"),
+    port=int(os.getenv("MYSQL_PORT", "3306")),
+    user=os.getenv("MYSQL_USER", "root"),
+    password=(os.environ["RENEWABLE_MYSQL_PASSWORD"] if "RENEWABLE_MYSQL_PASSWORD" in os.environ else getpass.getpass("MySQL password: ")),
     database=DATABASE_NAME,
     charset="utf8mb4",
     autocommit=False

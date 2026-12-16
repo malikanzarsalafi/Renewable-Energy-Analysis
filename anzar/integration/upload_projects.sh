@@ -4,7 +4,7 @@ set -euo pipefail
 
 cd "$(dirname "$(realpath "${BASH_SOURCE[0]}")")/.."
 
-CONTAINER="hadoop-master"
+CONTAINER="${HADOOP_CONTAINER:-hadoop-master}"
 
 HDFS_BASE="${HDFS_BASE:-/project/anzar}"
 

@@ -40,7 +40,7 @@ connection = mysql.connector.connect(
     host=os.getenv("MYSQL_HOST", "127.0.0.1"),
     port=int(os.getenv("MYSQL_PORT", "3306")),
     user=os.getenv("MYSQL_USER", "root"),
-    password=getpass("MySQL password: "),
+    password=(os.environ["RENEWABLE_MYSQL_PASSWORD"] if "RENEWABLE_MYSQL_PASSWORD" in os.environ else getpass("MySQL password: ")),
 )
 
 cursor = connection.cursor()

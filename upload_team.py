@@ -10,7 +10,7 @@ HDFS_ROOT = os.getenv(
     "RENEWABLE_HDFS_ROOT", "/project"
 ).rstrip("/")
 
-CONTAINER = "hadoop-master"
+CONTAINER = os.getenv("HADOOP_CONTAINER", "hadoop-master")
 
 FILES = [
     (

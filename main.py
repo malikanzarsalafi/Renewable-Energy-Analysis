@@ -1,4 +1,7 @@
 import argparse
+import getpass
+from datetime import datetime
+from uuid import uuid4
 import os
 import subprocess
 import sys
@@ -60,6 +63,7 @@ PIPELINE = {
 
     "analysis": [
         ("sql", "run_analysis.py"),
+        ("sql", "generate_visualizations.py"),
     ],
 }
 
@@ -104,7 +108,16 @@ def run_script(member, script, execute, environment):
     subprocess.run(
         command,
         cwd=working_directory,
-        env=environment,
+        env={
+            key: value
+            for key, value in environment.items()
+            if key != "RENEWABLE_MYSQL_PASSWORD"
+            or script in [
+                "integration/ingest_mysql.py",
+                "init_database.py",
+                "run_analysis.py"
+            ]
+        },
         check=True,
     )
 
@@ -154,10 +167,49 @@ def main():
 
     parser.add_argument(
         "--database",
-        default="renewable_energy_pipeline_test",
+        default=None,
     )
 
+
+    parser.add_argument(
+        "--member",
+        choices=["anzar", "lucia", "utkarsh", "hitesh"]
+    )
+
+    parser.add_argument("--hadoop-container")
+    parser.add_argument("--hdfs-root")
+
     args = parser.parse_args()
+
+    member = args.member or "anzar"
+
+    needs_hdfs = args.stage in [
+        "all", "upload", "database", "ingest"
+    ]
+
+    needs_mysql = args.stage in [
+        "all", "init", "database", "ingest", "analysis"
+    ]
+
+    if args.execute and needs_hdfs and not args.member:
+        member = input(
+            "Your name (anzar/lucia/utkarsh/hitesh): "
+        ).strip().lower()
+
+        if member not in ["anzar", "lucia", "utkarsh", "hitesh"]:
+            parser.error("Invalid team member")
+
+    run_id = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_id += "_" + uuid4().hex[:6]
+
+    if args.database is None:
+        if args.stage in ["all", "database", "init"]:
+            args.database = (
+                f"renewable_energy_pipeline_{member}_{run_id}"
+            )
+        else:
+            args.database = "renewable_energy_pipeline_test"
+
 
     if args.stage == "all":
 
@@ -192,7 +244,81 @@ def main():
                 "supports testing databases only."
             )
 
+
     environment = os.environ.copy()
+
+    if args.hdfs_root:
+        environment["RENEWABLE_HDFS_ROOT"] = args.hdfs_root
+
+    elif args.stage in ["all", "upload"]:
+        if not environment.get("RENEWABLE_HDFS_ROOT"):
+            environment["RENEWABLE_HDFS_ROOT"] = (
+                f"/project/pipeline-tests/{member}_{run_id}"
+            )
+
+    if args.execute and needs_hdfs:
+
+        default_container = (
+            "hadoop-master" if member == "anzar"
+            else f"hadoop-worker-{member}"
+        )
+
+        container = args.hadoop_container or input(
+            f"Hadoop container [{default_container}]: "
+        ).strip() or default_container
+
+        environment["HADOOP_CONTAINER"] = container
+
+        try:
+            subprocess.run(
+                ["sudo", "docker", "exec", container,
+                 "hdfs", "dfs", "-ls", "/project"],
+                check=True
+            )
+        except subprocess.CalledProcessError:
+            parser.error("Cannot access shared HDFS")
+
+    environment.pop("RENEWABLE_MYSQL_PASSWORD", None)
+
+    if args.execute and needs_mysql:
+
+        environment["MYSQL_HOST"] = input(
+            "MySQL host [127.0.0.1]: "
+        ).strip() or "127.0.0.1"
+
+        environment["MYSQL_PORT"] = input(
+            "MySQL port [3306]: "
+        ).strip() or "3306"
+
+        environment["MYSQL_USER"] = input(
+            "MySQL username [root]: "
+        ).strip() or "root"
+
+        environment["RENEWABLE_MYSQL_PASSWORD"] = (
+            getpass.getpass("MySQL password: ")
+        )
+
+        import mysql.connector
+
+        try:
+            connection = mysql.connector.connect(
+                host=environment["MYSQL_HOST"],
+                port=int(environment["MYSQL_PORT"]),
+                user=environment["MYSQL_USER"],
+                password=environment["RENEWABLE_MYSQL_PASSWORD"]
+            )
+            connection.close()
+            print("MySQL connection successful.")
+
+        except Exception as error:
+            parser.error(f"MySQL connection failed: {error}")
+
+    print("Pipeline operator:", member)
+    print("HDFS root:", environment.get(
+        "RENEWABLE_HDFS_ROOT", "/project"
+    ))
+    print("Target database:", args.database)
+
 
 
     hdfs_root = environment.get(

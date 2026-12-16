@@ -3,3 +3,4 @@ beautifulsoup4
 requests
 Pillow==12.3.0
 mysql-connector-python
+matplotlib
